@@ -1,0 +1,8 @@
+{
+  "description": "An Instagram-style social network with real login, signup, logout, photo/video stories in fullscreen, 2-step publishing with filters, carousel, feed video autoplay, short videos (reels), Direct messages, follow, likes, comments, saved posts and notifications, starting empty with only real users.",
+  "entry": "client/dist/index.html",
+  "name": "Conecta com Login",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "conecta-com-login"
+}

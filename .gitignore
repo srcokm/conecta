@@ -1,0 +1,16 @@
+# Dependências e arquivos gerados — não vão para o GitHub.
+node_modules/
+.bun-cache/
+data/
+*.db
+*.db-journal
+.env
+
+# Builds locais do servidor (não usados no deploy).
+server/dist/
+server/.tsbuildinfo*
+
+# A pasta client-dist NÃO está ignorada de propósito: é a tela da
+# Conecta já pronta, e o deploy precisa dela.
+!client-dist/
+!client-dist/**

@@ -1,0 +1,19 @@
+# Conecta — configuração do Nixpacks (builder do Railway).
+#
+# Por que este arquivo existe: o pacote v1 usava um Dockerfile e um
+# railway.json que forçava o builder DOCKERFILE. O Railway rejeitou
+# ("The Dockerfile failed validation") — provavelmente porque o
+# Dockerfile não estava na raiz do repositório (pasta enviada como
+# subpasta) e/ou por causa da instrução VOLUME no Dockerfile.
+# Na v2 não há Dockerfile nenhum: o Railway detecta o Bun sozinho
+# (bun.lock + packageManager + comando start chamando bun) e este
+# arquivo só garante que o Bun esteja instalado e qual comando roda.
+
+[phases.setup]
+nixPkgs = ["bun"]
+
+[phases.install]
+cmds = ["bun install --production"]
+
+[start]
+cmd = "bun run server/standalone.ts"
