@@ -1,3 +1,5 @@
+// v3 (11/12/2026): corrigido o safeJoin — antes todo /assets/* caía no
+// index.html e a página ficava em branco no Railway.
 // Servidor standalone da Conecta — roda o aplicativo fora do Muse.
 //
 // O que ele faz:
@@ -82,9 +84,14 @@ const STATIC_MIME: Record<string, string> = {
   ".ico": "image/x-icon",
 };
 
+// path.resolve trata um sub que começa com "/" como caminho absoluto e
+// ignora o base — então "/assets/index.js" virava "/assets/index.js" e
+// caía fora de client-dist. Tiramos as barras iniciais antes de resolver.
+// (Também vale para /blobs/ — a chave lá já vem sem barra, mas o fix cobre.)
 function safeJoin(base: string, sub: string) {
-  const p = resolve(base, sub);
-  if (!p.startsWith(base)) return null;
+  const clean = sub.replace(/^\/+/, "");
+  const p = resolve(base, clean);
+  if (p !== base && !p.startsWith(base + "/")) return null;
   return p;
 }
 
